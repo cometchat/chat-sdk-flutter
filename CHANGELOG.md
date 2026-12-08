@@ -1,3 +1,18 @@
+## 5.1.3
+
+**New**
+- None
+
+**Enhancements**
+- Updated `CometChat.login()` and `CometChat.loginWithAuthToken()` to resume the session already stored on the device when the uid or auth token matches it, with no network request, as the Android, iOS and JavaScript Chat SDKs do. An app started without a connection now logs back in to its saved session, and offline support starts before `onSuccess` runs. The uid and token comparisons ignore letter case.
+
+**Fixes**
+- Fixed `getUnreadMessageCount()`, `getUnreadMessageCountForAllUsers()` and `getUnreadMessageCountForAllGroups()` returning empty maps, and `getUnreadMessageCountForUser()` and `getUnreadMessageCountForGroup()` failing with a type error, even when the conversations had unread messages. All five methods now return the unread count for each conversation.
+- Fixed received videos showing "No preview available" in the media viewer, and voice notes showing 00:00 and not playing after the app restarted, on iOS with offline support enabled. Cached media files now keep their file extension, so the iOS player can open them, and media already cached by earlier 5.1.x versions is renamed the next time it is opened.
+
+**Breaking Changes**
+- Changed a login that resumes the stored session to skip the `loginSuccess` event on `LoginListeners`; only the `onSuccess` callback runs. Apps that use `loginSuccess` to set up state after every login, including on app start, must also do that setup in the `onSuccess` callback of `CometChat.login()` or `CometChat.loginWithAuthToken()`.
+
 ## 5.1.2
 
 **New**
