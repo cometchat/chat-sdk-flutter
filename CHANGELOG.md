@@ -1,3 +1,15 @@
+## 5.1.4
+
+**New**
+- None
+
+**Enhancements**
+- None
+
+**Fixes**
+- Fixed `CometChat.init()` failing with `ERR_INVALID_REGION` for any region other than `us`, `eu` and `in`. Any well-formed region — letters, digits and interior hyphens, up to 53 characters so every default host stays within the 63-character DNS label limit — is now accepted, so new and dedicated regions work without an SDK update. Malformed values (embedded spaces, dots, slashes or other URL syntax) are rejected at `init()` with `ERR_INVALID_REGION` instead of producing a wrong host and failing later with an unclear network error. Surrounding whitespace and uppercase are normalized away.
+- Fixed `CometChat.init()` disposing the running client before validating the new configuration: a re-initialization with invalid input now fails fast and leaves the existing client untouched.
+
 ## 5.1.3
 
 **New**
